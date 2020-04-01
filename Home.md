@@ -1,1 +1,3 @@
-Welcome to the SwiftSyntaxHighlighter wiki!
+# Types
+
+  - [SwiftSyntaxHighlighter](SwiftSyntaxHighlighter)
