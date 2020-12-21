@@ -1,5 +1,7 @@
 # SwiftSyntaxHighlighter
 
+A syntax highlighter for Swift code.
+
 ``` swift
 open class SwiftSyntaxHighlighter: SyntaxAnyVisitor
 ```
@@ -10,21 +12,27 @@ open class SwiftSyntaxHighlighter: SyntaxAnyVisitor
 
 ## Initializers
 
-## init(using:)
+### `init(using:)`
+
+Creates a new syntax highlighter using the specified tokenization scheme.
 
 ``` swift
 public init(using scheme: TokenizationScheme.Type)
 ```
 
+> 
+
+> 
+
+#### Parameters
+
+  - scheme: The tokenization scheme.
+
 ## Properties
 
-## html
+### `tokens`
 
-``` swift
-var html: String
-```
-
-## tokens
+The highlighted tokens.
 
 ``` swift
 var tokens: [Token] = []
@@ -32,25 +40,35 @@ var tokens: [Token] = []
 
 ## Methods
 
-## highlight(file:using:)
+### `visitAny(_:)`
 
-``` swift
-public class func highlight(file url: URL, using scheme: TokenizationScheme.Type) throws -> String
-```
-
-## highlight(source:using:)
-
-``` swift
-public class func highlight(source: String, using scheme: TokenizationScheme.Type) throws -> String
-```
-
-## visitAny(\_:)
+Visiting `UnknownSyntax` specifically.
 
 ``` swift
 public override func visitAny(_ node: Syntax) -> SyntaxVisitorContinueKind
 ```
 
-## highlight(syntax:using:)
+#### Parameters
+
+  - node: the node we are visiting.
+
+#### Returns
+
+how should we continue visiting.
+
+### `highlight(source:using:)`
+
+``` swift
+public class func highlight(source: String, using scheme: TokenizationScheme.Type) throws -> String
+```
+
+### `highlight(file:using:)`
+
+``` swift
+public class func highlight(file url: URL, using scheme: TokenizationScheme.Type) throws -> String
+```
+
+### `highlight(syntax:using:)`
 
 ``` swift
 public class func highlight(syntax: SourceFileSyntax, using scheme: TokenizationScheme.Type) throws -> String
